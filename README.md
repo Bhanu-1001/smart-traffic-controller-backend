@@ -1,26 +1,119 @@
-## Spring Boot
-This is a simple Spring Boot project. This application serves as a basic template for a Spring Boot based application.
-This project is bootstrapped with [Spring Initializr](https://start.spring.io/).
+# Smart Traffic Controller – Backend
 
-## How to run
+A Spring Boot-based backend application for managing a two-road traffic intersection with automatic signal control, pedestrian crossing requests, and emergency vehicle priority.
 
-1. Run the application by running the following command in the terminal:
-   ```sh
-   mvn spring-boot:run
-   ```   
+## Features
 
-2. Refresh the URL in a simple browser to see the output. You can also click the run button above the Main program to run the application instead the above command.
+- Automatic traffic signal management for two roads.
+- Sequential green, yellow, and all-red signals.
+- Pedestrian crossing request handling.
+- Emergency override with highest priority.
+- Real-time traffic status through REST APIs.
+- Automatic signal transitions using Spring Scheduling.
 
+## Technologies Used
 
-> If you do not see the Run button, Please wait for a minute for the project to load and open as a Java Project.
+- Java 21
+- Spring Boot
+- Spring Web
+- Maven
+- REST APIs
+- JSON
 
-<!-- 1. Before running the application, make sure all dependencies are installed. To install dependencies, run following command in terminal:
-   ```sh
-   ./gradlew build -x test
-   ```
+## Traffic Signal Sequence
 
-2. To run the application, run following command in terminal:
-   ```sh
-   ./gradlew bootRun
-   ```   
-3. Refresh the URL in simple browser to see the output.    -->
+The normal traffic cycle follows:
+
+1. Road A – Green
+2. Road A – Yellow
+3. Both Roads – Red
+4. Road B – Green
+5. Road B – Yellow
+6. Both Roads – Red
+7. Cycle repeats
+
+## API Endpoints
+
+| HTTP Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/api/traffic/status` | Retrieve current traffic status |
+| POST | `/api/traffic/pedestrian` | Request pedestrian crossing |
+| POST | `/api/traffic/emergency?active=true` | Activate emergency mode |
+| POST | `/api/traffic/emergency?active=false` | Deactivate emergency mode |
+
+## Project Structure
+
+```text
+src/main/java/com/example/
+├── Main.java
+├── controller/
+│   ├── SampleController.java
+│   └── TrafficController.java
+├── model/
+│   ├── TrafficSignal.java
+│   ├── TrafficState.java
+│   └── TrafficStatus.java
+└── service/
+    ├── TrafficControllerService.java
+    └── TrafficScheduler.java
+```
+
+## How to Run
+
+**Prerequisites:** Java 21 and Maven.
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/Bhanu-1001/smart-traffic-controller-backend.git
+```
+
+2. Navigate into the project:
+
+```bash
+cd smart-traffic-controller-backend
+```
+
+3. Run the application:
+
+```bash
+./mvnw spring-boot:run
+```
+
+For Windows:
+
+```bash
+mvnw.cmd spring-boot:run
+```
+
+4. Access the traffic status API:
+
+```text
+http://localhost:8080/api/traffic/status
+```
+
+## Frontend Repository
+
+The frontend dashboard is maintained separately:
+
+[Smart Traffic Controller – Frontend](https://github.com/Bhanu-1001/smart-traffic-controller-frontend)
+
+For local integration, place the frontend `index.html` inside `src/main/resources/static/` and start the backend application.
+
+## Testing
+
+The following functionalities have been tested:
+
+- Automatic traffic signal transitions.
+- Pedestrian crossing requests.
+- Emergency override activation and release.
+- Safe all-red operation.
+- Frontend and backend API communication.
+
+## Project Information
+
+This is an academic software-based traffic control simulation. It is not connected to actual road traffic infrastructure.
+
+## Author
+
+**Bhanu**
